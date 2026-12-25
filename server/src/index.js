@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import { connectDB } from './config/db.js';
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -10,6 +11,12 @@ app.get('/api/health', (req, res) => {
   res.json({ message: 'API AntiGaspi en marche' });
 });
 
-app.listen(PORT, () => {
+await connectDB();
+
+app.listen(PORT, (error) => {
+  if (error) {
+    console.error('Erreur serveur :', error.message);
+    process.exit(1);
+  }
   console.log(`Serveur démarré sur http://localhost:${PORT}`);
 });
